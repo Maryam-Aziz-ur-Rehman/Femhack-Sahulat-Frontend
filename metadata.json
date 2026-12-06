@@ -1,0 +1,6 @@
+{
+  "name": "Sahulat",
+  "description": "Sahulat — Trusted Pakistani Home & Professional Services Marketplace for Verified Plumbers, Electricians, Doctors, AC Technicians, Cleaners, and Tutors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

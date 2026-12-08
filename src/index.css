@@ -134,3 +134,98 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================================
+   SAHULAT 3D DESIGN SYSTEM  (tokens, depth, motion, dark theme)
+   Brand palette unchanged: forest / cream / saffron / gold.
+   ===================================================================== */
+:root {
+  --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: 180ms; --dur-med: 300ms; --dur-slow: 650ms;
+  --bg: #FAF7F2; --ink: #0D2B1D; --muted: #53685E;
+}
+html { background-color: var(--bg); }
+body { background: transparent !important; }
+.bg-sahulat-pattern { background-color: transparent; }
+
+/* ambient aurora + global parallax (orbs drift with scroll via --sy) */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: .55; will-change: transform;
+  transform: translate3d(0, calc(var(--sy, 0) * var(--k, -.06) * 1px), 0); }
+.aurora i:nth-child(1) { width: 38rem; height: 38rem; top: -12rem; inset-inline-start: -10rem; background: radial-gradient(circle, rgba(240,180,58,.28), transparent 65%); --k: -.05; }
+.aurora i:nth-child(2) { width: 34rem; height: 34rem; top: 28%; inset-inline-end: -12rem; background: radial-gradient(circle, rgba(13,59,40,.16), transparent 65%); --k: -.09; }
+.aurora i:nth-child(3) { width: 30rem; height: 30rem; bottom: -10rem; inset-inline-start: 25%; background: radial-gradient(circle, rgba(242,100,34,.14), transparent 65%); --k: -.04; }
+.scroll-progress { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 70; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #0D3B28, #F0B43A, #F26422); pointer-events: none; }
+
+/* layered cards with pointer tilt + cursor glow */
+.clay-card { position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 28px 50px -28px rgba(13,59,40,.28), 0 2px 6px rgba(13,59,40,.05); }
+.clay-card-hover, [data-tilt] { transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .22s var(--ease-standard), box-shadow .35s var(--ease-smooth), border-color .3s ease; }
+.clay-card-hover:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  box-shadow: inset 0 1px 0 #fff, 0 40px 60px -26px rgba(13,59,40,.34), 0 10px 22px -8px rgba(242,100,34,.16); }
+.clay-card-hover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(240,180,58,.20), transparent 62%); }
+.clay-card-hover:hover::after { opacity: 1; }
+.clay-forest { background: linear-gradient(145deg, #145238 0%, #0D3B28 45%, #09291C 100%); }
+
+/* buttons: richer gradient + light sweep */
+.btn-saffron { position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(120deg, #F26422 0%, #F57336 45%, #F0B43A 130%); }
+.btn-saffron::after { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); transition: transform .7s var(--ease-smooth); }
+.btn-saffron:hover::after { transform: translateX(120%); }
+.btn-saffron:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* accessible focus */
+:focus-visible { outline: 3px solid rgba(240,180,58,.95); outline-offset: 3px; }
+.neu-input:focus-visible { outline: none; }
+
+.text-gradient { background: linear-gradient(100deg, #0D3B28 10%, #F26422 60%, #F0B43A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass-panel { background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+
+/* scroll reveal (added by MotionLayer, removed after the animation) */
+.reveal { opacity: 0; translate: 0 26px; }
+.reveal.is-visible { opacity: 1; translate: 0 0;
+  transition: opacity var(--dur-slow) var(--ease-smooth) var(--d, 0ms), translate var(--dur-slow) var(--ease-smooth) var(--d, 0ms); }
+
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes ping-ring { 0% { transform: scale(.9); opacity: .7 } 100% { transform: scale(1.7); opacity: 0 } }
+
+@media (hover: none) {
+  .clay-card-hover:hover { transform: none; }
+  .clay-card-hover::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; }
+  .aurora i { transform: none; }
+  .clay-card-hover, [data-tilt], .clay-card-hover:hover { transform: none; }
+}
+
+/* =============================== DARK THEME ===============================
+   Applied on <html data-theme="dark">. Remaps the light surfaces/text used
+   across the app (Tailwind arbitrary colour classes) without touching pages. */
+html[data-theme="dark"] { color-scheme: dark; --bg: #06130D; --ink: #F3EBDD; --muted: #AFC0B6;
+  --card: #0D2218; --card2: #123023; --line: rgba(255,255,255,.11); }
+[data-theme="dark"] .aurora i { opacity: .4; }
+[data-theme="dark"] .clay-card { background: linear-gradient(180deg, var(--card2), var(--card)); border-color: var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 54px -26px rgba(0,0,0,.75); }
+[data-theme="dark"] .glass-panel { background: rgba(10,30,21,.7); border-color: var(--line); }
+[data-theme="dark"] .neu-input { background: #091A12; border-color: var(--line); color: var(--ink); }
+[data-theme="dark"] .neu-input:focus { background: #0D2218; }
+[data-theme="dark"] .neu-input::placeholder { color: rgba(243,235,221,.45); }
+[data-theme="dark"] :is([class*="text-[#0A2E1F"], [class*="text-[#0D2B1D"], [class*="text-[#0D3B28"], [class*="text-forest"]):not(:is(
+  [class*="bg-[#FFC857] "], [class$="bg-[#FFC857]"], [class*="bg-[#F0B43A] "], [class$="bg-[#F0B43A]"],
+  [class*="bg-[#FF6B35] "], [class$="bg-[#FF6B35]"], [class*="bg-[#F26422] "], [class$="bg-[#F26422]"], .btn-saffron)) { color: var(--ink) !important; }
+[data-theme="dark"] [class*="text-[#53685E"] { color: var(--muted) !important; }
+[data-theme="dark"] :is([class*="bg-[#FAF7F2"], [class*="bg-[#FFF9EF"], [class*="bg-[#FFF8EC"], [class*="bg-[#F6EAD5"], [class*="bg-[#F3EDE3"], [class*="bg-[#FFFFFF"], .bg-white) {
+  background-color: rgba(255,255,255,.06) !important; color: var(--ink); }
+[data-theme="dark"] header[class*="bg-[#FAF7F2"] { background-color: rgba(6,19,13,.86) !important; }
+[data-theme="dark"] :is([class*="border-[#0"]) { border-color: var(--line) !important; }
+[data-theme="dark"] .truck-art-divider { opacity: .55; }
+[data-theme="dark"] .text-gradient { background: linear-gradient(100deg, #F3EBDD 10%, #F0B43A 60%, #F26422 100%); -webkit-background-clip: text; background-clip: text; }
